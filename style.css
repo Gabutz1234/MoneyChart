@@ -1,0 +1,479 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── CSS Variables ──────────────────────────────────────────────────────── */
+:root {
+  --bg: #f5f5f0;
+  --surface: #ffffff;
+  --surface2: #f0efe9;
+  --border: rgba(0, 0, 0, 0.1);
+  --border2: rgba(0, 0, 0, 0.18);
+  --text: #1a1a18;
+  --text2: #6b6b66;
+  --text3: #9a9a94;
+  --green: #1D9E75;
+  --green-bg: #EAF3DE;
+  --green-text: #3B6D11;
+  --red: #E24B4A;
+  --red-bg: #FCEBEB;
+  --red-text: #A32D2D;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a18;
+    --surface: #242422;
+    --surface2: #2e2e2b;
+    --border: rgba(255, 255, 255, 0.1);
+    --border2: rgba(255, 255, 255, 0.18);
+    --text: #f0f0ea;
+    --text2: #a0a09a;
+    --text3: #6a6a64;
+    --green-bg: #0f3020;
+    --green-text: #5DCAA5;
+    --red-bg: #2e1212;
+    --red-text: #F09595;
+  }
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.total-amount {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  transition: color 0.4s;
+}
+
+.total-amount.positif { color: var(--green); }
+.total-amount.negatif { color: var(--red); }
+
+.total-sub {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+/* ─── Metric Row ─────────────────────────────────────────────────────────── */
+.metric-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.metric {
+  flex: 1;
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  text-align: center;
+}
+
+.metric .m-label {
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+
+.metric .m-val {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.metric.inc .m-val { color: var(--green); }
+.metric.exp .m-val { color: var(--red); }
+
+/* ─── Chart ──────────────────────────────────────────────────────────────── */
+.chart-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  height: 210px;
+}
+
+.chart-card canvas {
+  width: 100% !important;
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 1.25rem;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.18s;
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.tab-btn i { font-size: 16px; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ─── Card & Form ────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.field { margin-bottom: 1rem; }
+.field:last-child { margin-bottom: 0; }
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.12);
+}
+
+/* ─── Radio Kategori ─────────────────────────────────────────────────────── */
+.radio-group {
+  display: flex;
+  gap: 8px;
+}
+
+.radio-opt {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px;
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  transition: all 0.18s;
+  user-select: none;
+}
+
+.radio-opt input[type="radio"] { display: none; }
+.radio-opt i { font-size: 18px; }
+
+.radio-opt.sel-income {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: var(--green-text);
+}
+
+.radio-opt.sel-expense {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: var(--red-text);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.18s;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 0.5px solid var(--border2);
+}
+
+.btn-secondary:hover { background: var(--surface); }
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-group .btn {
+  flex: 1;
+}
+
+/* ─── Filter ─────────────────────────────────────────────────────────────── */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.filter-row .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* ─── Detail Summary ─────────────────────────────────────────────────────── */
+.detail-summary {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.ds-card {
+  flex: 1;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.ds-card.inc { background: var(--green-bg); }
+.ds-card.exp { background: var(--red-bg); }
+.ds-card.net {
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+}
+
+.ds-card .ds-lbl {
+  font-size: 11px;
+  color: var(--text2);
+  margin-bottom: 3px;
+}
+
+.ds-card .ds-val {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ds-card.inc .ds-val { color: var(--green-text); }
+.ds-card.exp .ds-val { color: var(--red-text); }
+
+/* ─── Transaksi List ─────────────────────────────────────────────────────── */
+.trx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trx-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+
+.trx-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+.trx-item.income::before { background: var(--green); }
+.trx-item.expense::before { background: var(--red); }
+
+.trx-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.trx-item.income .trx-icon {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.trx-item.expense .trx-icon {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.trx-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.trx-name {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trx-date {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.trx-right { text-align: right; flex-shrink: 0; }
+
+.trx-amt {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.trx-item.income .trx-amt { color: var(--green); }
+.trx-item.expense .trx-amt { color: var(--red); }
+
+.trx-delete {
+  font-size: 13px;
+  color: var(--text3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-top: 2px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transition: color 0.15s;
+}
+
+.trx-delete:hover { color: var(--red); }
+
+/* ─── Empty State ────────────────────────────────────────────────────────── */
+.empty {
+  text-align: center;
+  color: var(--text3);
+  font-size: 14px;
+  padding: 2.5rem 0;
+}
+
+.empty i {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ─── Toast ──────────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 100px;
+  transition: transform 0.3s ease;
+  z-index: 999;
+  white-space: nowrap;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}

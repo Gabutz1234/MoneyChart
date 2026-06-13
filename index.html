@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catatan Keuangan</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <h2 class="sr-only">Catatan Keuangan — kelola pendapatan dan pengeluaran pribadi</h2>
+
+  <!-- Header total -->
+  <div class="header">
+    <h1><i class="ti ti-wallet"></i> Catatan Keuangan</h1>
+    <div class="total-amount positif" id="totalDisplay">Rp 0</div>
+    <div class="total-sub">Total Saldo</div>
+  </div>
+
+  <!-- Metric -->
+  <div class="metric-row">
+    <div class="metric inc">
+      <div class="m-label"><i class="ti ti-arrow-up" style="font-size:11px"></i> Pemasukan</div>
+      <div class="m-val" id="metricIncome">Rp 0</div>
+    </div>
+    <div class="metric exp">
+      <div class="m-label"><i class="ti ti-arrow-down" style="font-size:11px"></i> Pengeluaran</div>
+      <div class="m-val" id="metricExpense">Rp 0</div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-card">
+    <canvas id="finChart" role="img" aria-label="Grafik pergerakan saldo keuangan dari waktu ke waktu">
+      Grafik pergerakan saldo.
+    </canvas>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('input')">
+      <i class="ti ti-edit" aria-hidden="true"></i> Input
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('detail')">
+      <i class="ti ti-list-details" aria-hidden="true"></i> Detail
+    </button>
+  </div>
+
+  <!-- Tab Input -->
+  <div id="tab-input" class="tab-content active" role="tabpanel">
+    <div class="card">
+      <div class="field">
+        <label>Kategori</label>
+        <div class="radio-group">
+          <label class="radio-opt sel-income" id="opt-income">
+            <input type="radio" name="kategori" value="income" checked onchange="selectKat(this)">
+            <i class="ti ti-trending-up" aria-hidden="true"></i> Pendapatan
+          </label>
+          <label class="radio-opt" id="opt-expense">
+            <input type="radio" name="kategori" value="expense" onchange="selectKat(this)">
+            <i class="ti ti-trending-down" aria-hidden="true"></i> Pengeluaran
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="namaInput">Barang / Kegiatan</label>
+        <input type="text" id="namaInput" placeholder="Contoh: Gaji, Makan siang...">
+      </div>
+      <div class="field">
+        <label for="nominalInput">Nominal (Rp)</label>
+        <input type="number" id="nominalInput" placeholder="0" min="0" step="500">
+      </div>
+      <div class="field">
+        <label for="tanggalInput">Tanggal</label>
+        <input type="date" id="tanggalInput">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="tambahTransaksi()">
+      <i class="ti ti-plus" aria-hidden="true"></i> Tambah Transaksi
+    </button>
+  </div>
+
+  <!-- Tab Detail -->
+  <div id="tab-detail" class="tab-content" role="tabpanel">
+    <div class="card">
+      <div class="filter-row">
+        <div class="field">
+          <label for="filterDari">Dari</label>
+          <input type="date" id="filterDari">
+        </div>
+        <div class="field">
+          <label for="filterSampai">Sampai</label>
+          <input type="date" id="filterSampai">
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="terapkanFilter()">
+          <i class="ti ti-filter" aria-hidden="true"></i> Filter
+        </button>
+        <button class="btn btn-secondary" onclick="resetFilter()">
+          <i class="ti ti-refresh" aria-hidden="true"></i> Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-summary" id="detailSummary" style="display:none">
+      <div class="ds-card inc">
+        <div class="ds-lbl">Pemasukan</div>
+        <div class="ds-val" id="sumIncome">Rp 0</div>
+      </div>
+      <div class="ds-card exp">
+        <div class="ds-lbl">Pengeluaran</div>
+        <div class="ds-val" id="sumExpense">Rp 0</div>
+      </div>
+      <div class="ds-card net">
+        <div class="ds-lbl">Selisih</div>
+        <div class="ds-val" id="sumNet">Rp 0</div>
+      </div>
+    </div>
+
+    <div class="trx-list" id="trxList">
+      <div class="empty">
+        <i class="ti ti-inbox" aria-hidden="true"></i>
+        Belum ada transaksi.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notifikasi -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
